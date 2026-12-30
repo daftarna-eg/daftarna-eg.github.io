@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل مواد التعليم — فلتر بالصف والمادة والترم | دفترنا</title>
+<meta name="description" content="كل مواد التعليم من أولى لسادسة ابتدائي في صفحة واحدة، بفلتر للصف والمادة والترم، مع نسخة PDF لكل مادة.">
+<link rel="canonical" href="https://daftarna-eg.github.io/education/all.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دفترنا">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كل مواد التعليم — فلتر بالصف والمادة والترم | دفترنا">
+<meta property="og:description" content="كل مواد التعليم من أولى لسادسة ابتدائي في صفحة واحدة، بفلتر للصف والمادة والترم، مع نسخة PDF لكل مادة.">
+<meta property="og:url" content="https://daftarna-eg.github.io/education/all.html">
+<meta name="theme-color" content="#FFF8F1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+.edu-filter{display:grid;gap:10px;margin:6px 0 18px}
+.f-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f-row > b{font-size:14px;color:#7a5c66;min-width:44px}
+.chip{border:1px solid #F0CBD8;background:#fff;color:#8a3a56;border-radius:999px;
+  padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#E2557B;border-color:#E2557B;color:#fff}
+.all-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.all-grid{grid-template-columns:1fr 1fr}}
+.all-card{background:#fff;border:1px solid #F6DCE5;border-radius:20px;padding:16px 16px 14px}
+.all-card .ico{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.all-card .ico svg{width:24px;height:24px}
+.all-card h3{margin:6px 0 4px;font-size:19px}
+.all-card .meta{margin:0 0 12px;color:#7a5c66;font-size:14px}
+.all-actions{display:flex;flex-wrap:wrap;gap:8px}
+.all-count{font-size:15px;color:#7a5c66;margin:0 0 12px}
+.all-card[hidden]{display:none}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var st={g:'all',s:'all',t:'all'};
+  var cards=[].slice.call(document.querySelectorAll('.all-card'));
+  var out=document.getElementById('all-count');
+  function apply(){
+    var n=0;
+    cards.forEach(function(c){
+      var ok=(st.g==='all'||c.dataset.g===st.g)&&(st.s==='all'||c.dataset.s===st.s)&&(st.t==='all'||c.dataset.t===st.t);
+      c.hidden=!ok; if(ok)n++;
+    });
+    if(out)out.textContent='بتبيّن '+n+' مادة';
+  }
+  [].slice.call(document.querySelectorAll('.chip')).forEach(function(b){
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      var k=b.dataset.k,v=b.dataset.v;
+      var same=(st[k]===v);
+      st[k]=same?'all':v;
+      [].slice.call(document.querySelectorAll('.chip[data-k="'+k+'"]')).forEach(function(o){
+        o.setAttribute('aria-pressed', o.dataset.v===st[k]?'true':'false');
+      });
+      apply();
+    });
+  });
+  try{
+    var qs=new URLSearchParams(location.search);
+    ['g','s','t'].forEach(function(k){
+      var v=qs.get(k);
+      if(v){st[k]=v;[].slice.call(document.querySelectorAll('.chip[data-k="'+k+'"]')).forEach(function(o){
+        o.setAttribute('aria-pressed', o.dataset.v===v?'true':'false');});}
+    });
+  }catch(e){}
+  var clr=document.getElementById('all-clear');
+  if(clr)clr.addEventListener('click',function(){
+    st={g:'all',s:'all',t:'all'};
+    [].slice.call(document.querySelectorAll('.chip')).forEach(function(o){o.setAttribute('aria-pressed','false');});
+    apply();
+  });
+  apply();
+});
+</script>
+</head>
+<body class="">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+      <span>دفترنا<small>دفتر البيت</small></span>
+    </a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="../">الرئيسية</a><a href="../education/" aria-current="page">تعليم</a><a href="../mothers/">أمهات</a><a href="../kids/">الطفل</a><a href="../religion/">ديني</a><a href="../cooking/">الطبيخ</a><a href="../ramadan/">رمضان</a><a href="../health/">الصحة</a><a href="../stories/">القصص</a><a href="../courses/">كورسات</a><details class="more-nav"><summary>المزيد</summary><div class="more-list"><a href="../money/">مصروفات وحاسبات</a><a href="../fun/">ترفيه ورسم</a><a href="../women/">اهتمام بالمرأة</a><a href="../muslima/">المرأة المسلمة</a><a href="../style/">تنسيقات الملابس</a><a href="../articles/">المقالات</a><a href="../weather/">الطقس</a></div></details></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">الرئيسية</a> <span aria-hidden="true">‹</span> <a href="../education/index.html">تعليم</a> <span aria-hidden="true">‹</span> <span>كل المواد</span></div>
+  <div class="page-head">
+    <h1>كل مواد التعليم في صفحة واحدة</h1>
+    <p class="lead">اختاري الصف والمادة والترم، وهتلاقي الدرس على طول. ٦٨ مادة من أولى لسادسة ابتدائي.</p>
+  </div>
+</div>
+
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="edu-filter">
+      <div class="f-row"><b>الصف</b><button class="chip" type="button" data-k="g" data-v="1">أولى ابتدائي</button><button class="chip" type="button" data-k="g" data-v="2">تانية ابتدائي</button><button class="chip" type="button" data-k="g" data-v="3">تالتة ابتدائي</button><button class="chip" type="button" data-k="g" data-v="4">رابعة ابتدائي</button><button class="chip" type="button" data-k="g" data-v="5">خامسة ابتدائي</button><button class="chip" type="button" data-k="g" data-v="6">سادسة ابتدائي</button></div>
+      <div class="f-row"><b>المادة</b><button class="chip" type="button" data-k="s" data-v="arabic">اللغة العربية</button><button class="chip" type="button" data-k="s" data-v="math">الرياضيات</button><button class="chip" type="button" data-k="s" data-v="math-en">ماث (Math)</button><button class="chip" type="button" data-k="s" data-v="english">اللغة الإنجليزية</button><button class="chip" type="button" data-k="s" data-v="religion">التربية الدينية</button><button class="chip" type="button" data-k="s" data-v="discover">اكتشف</button></div>
+      <div class="f-row"><b>الترم</b><button class="chip" type="button" data-k="t" data-v="1">الترم الأول</button><button class="chip" type="button" data-k="t" data-v="2">الترم التاني</button></div>
+      <div class="f-row"><button class="chip" type="button" id="all-clear">امسحي الفلتر</button>
+        <span class="all-count" id="all-count"></span></div>
+    </div>
+    <div class="all-grid"><article class="all-card" data-g="1" data-s="arabic" data-t="1"
+  data-q="أولى ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/arabic.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="math" data-t="1"
+  data-q="أولى ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/math.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="math-en" data-t="1"
+  data-q="أولى ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/math-en.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="english" data-t="1"
+  data-q="أولى ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/english.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="religion" data-t="1"
+  data-q="أولى ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/religion.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="discover" data-t="1"
+  data-q="أولى ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/discover.html">افتحي الشرح</a>
+    
+  </div>
+</article><article class="all-card" data-g="1" data-s="arabic" data-t="2"
+  data-q="أولى ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-1/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="1" data-s="english" data-t="2"
+  data-q="أولى ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-1/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="1" data-s="religion" data-t="2"
+  data-q="أولى ابتدائي التربية الدينية الترم التاني religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>أولى ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-1/term-2/islamic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-1/term-2/islamic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="arabic" data-t="1"
+  data-q="تانية ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="math" data-t="1"
+  data-q="تانية ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="math-en" data-t="1"
+  data-q="تانية ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="english" data-t="1"
+  data-q="تانية ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="religion" data-t="1"
+  data-q="تانية ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/religion.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/religion.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="discover" data-t="1"
+  data-q="تانية ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-1/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-1/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="arabic" data-t="2"
+  data-q="تانية ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="math" data-t="2"
+  data-q="تانية ابتدائي الرياضيات الترم التاني math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="math-en" data-t="2"
+  data-q="تانية ابتدائي ماث (Math) الترم التاني math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="english" data-t="2"
+  data-q="تانية ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="religion" data-t="2"
+  data-q="تانية ابتدائي التربية الدينية الترم التاني religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/islamic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/islamic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="2" data-s="discover" data-t="2"
+  data-q="تانية ابتدائي اكتشف الترم التاني discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>تانية ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-2/term-2/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-2/term-2/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="arabic" data-t="1"
+  data-q="تالتة ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="math" data-t="1"
+  data-q="تالتة ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="math-en" data-t="1"
+  data-q="تالتة ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="english" data-t="1"
+  data-q="تالتة ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="religion" data-t="1"
+  data-q="تالتة ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/religion.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/religion.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="discover" data-t="1"
+  data-q="تالتة ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-1/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-1/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="arabic" data-t="2"
+  data-q="تالتة ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="math" data-t="2"
+  data-q="تالتة ابتدائي الرياضيات الترم التاني math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="math-en" data-t="2"
+  data-q="تالتة ابتدائي ماث (Math) الترم التاني math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="english" data-t="2"
+  data-q="تالتة ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="religion" data-t="2"
+  data-q="تالتة ابتدائي التربية الدينية الترم التاني religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/islamic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/islamic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="3" data-s="discover" data-t="2"
+  data-q="تالتة ابتدائي اكتشف الترم التاني discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>تالتة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-3/term-2/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-3/term-2/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="arabic" data-t="1"
+  data-q="رابعة ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="math" data-t="1"
+  data-q="رابعة ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="math-en" data-t="1"
+  data-q="رابعة ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="english" data-t="1"
+  data-q="رابعة ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="religion" data-t="1"
+  data-q="رابعة ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/religion.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/religion.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="discover" data-t="1"
+  data-q="رابعة ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-1/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-1/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="arabic" data-t="2"
+  data-q="رابعة ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="math" data-t="2"
+  data-q="رابعة ابتدائي الرياضيات الترم التاني math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="math-en" data-t="2"
+  data-q="رابعة ابتدائي ماث (Math) الترم التاني math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="english" data-t="2"
+  data-q="رابعة ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="religion" data-t="2"
+  data-q="رابعة ابتدائي التربية الدينية الترم التاني religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/islamic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/islamic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="4" data-s="discover" data-t="2"
+  data-q="رابعة ابتدائي اكتشف الترم التاني discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>رابعة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-4/term-2/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-4/term-2/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="arabic" data-t="1"
+  data-q="خامسة ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="math" data-t="1"
+  data-q="خامسة ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="math-en" data-t="1"
+  data-q="خامسة ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="english" data-t="1"
+  data-q="خامسة ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="religion" data-t="1"
+  data-q="خامسة ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/religion.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/religion.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="discover" data-t="1"
+  data-q="خامسة ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-1/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-1/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="arabic" data-t="2"
+  data-q="خامسة ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="math" data-t="2"
+  data-q="خامسة ابتدائي الرياضيات الترم التاني math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="math-en" data-t="2"
+  data-q="خامسة ابتدائي ماث (Math) الترم التاني math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="english" data-t="2"
+  data-q="خامسة ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="religion" data-t="2"
+  data-q="خامسة ابتدائي التربية الدينية الترم التاني religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/islamic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/islamic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="5" data-s="discover" data-t="2"
+  data-q="خامسة ابتدائي اكتشف الترم التاني discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>خامسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-5/term-2/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-5/term-2/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="arabic" data-t="1"
+  data-q="سادسة ابتدائي اللغة العربية الترم الأول arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="math" data-t="1"
+  data-q="سادسة ابتدائي الرياضيات الترم الأول math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="math-en" data-t="1"
+  data-q="سادسة ابتدائي ماث (Math) الترم الأول math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="english" data-t="1"
+  data-q="سادسة ابتدائي اللغة الإنجليزية الترم الأول english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="religion" data-t="1"
+  data-q="سادسة ابتدائي التربية الدينية الترم الأول religion">
+  <span class="ico bg-gold"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+  <h3>التربية الدينية</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/religion.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/religion.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="discover" data-t="1"
+  data-q="سادسة ابتدائي اكتشف الترم الأول discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم الأول</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-1/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-1/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="arabic" data-t="2"
+  data-q="سادسة ابتدائي اللغة العربية الترم التاني arabic">
+  <span class="ico bg-rose"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+  <h3>اللغة العربية</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-2/arabic.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-2/arabic.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="math" data-t="2"
+  data-q="سادسة ابتدائي الرياضيات الترم التاني math">
+  <span class="ico bg-sage"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+  <h3>الرياضيات</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-2/math.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-2/math.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="math-en" data-t="2"
+  data-q="سادسة ابتدائي ماث (Math) الترم التاني math-en">
+  <span class="ico bg-plum"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
+  <h3>ماث (Math)</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-2/math-en.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-2/math-en.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="english" data-t="2"
+  data-q="سادسة ابتدائي اللغة الإنجليزية الترم التاني english">
+  <span class="ico bg-sky"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5 10.1 11.9 4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+  <h3>اللغة الإنجليزية</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-2/english.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-2/english.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article><article class="all-card" data-g="6" data-s="discover" data-t="2"
+  data-q="سادسة ابتدائي اكتشف الترم التاني discover">
+  <span class="ico bg-apricot"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  <h3>اكتشف</h3>
+  <p class="meta"><span>سادسة ابتدائي</span> · <span>الترم التاني</span></p>
+  <div class="all-actions">
+    <a class="btn btn-primary btn-sm" href="grade-6/term-2/discover.html">افتحي الشرح</a>
+    <a class="btn btn-ghost btn-sm" href="grade-6/term-2/discover.pdf" download><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg> PDF</a>
+  </div>
+</article></div>
+    <div class="note-box" style="margin-top:22px"><b>عن المحتوى</b>
+      الشرح مكتوب بأسلوب دفترنا من الموضوعات المعروفة في المنهج المصري، ومش نص الوزارة الرسمي.
+      اللي مش متأكدين منه مكتوب عليه «قيد الإضافة».</div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><span class="logo-mark"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span><span>دفترنا<small>دفتر البيت</small></span></a>
+        <p class="foot-about">موقع عربي للستات والأمهات في مصر: مناهج ابتدائي بشرح بسيط، أذكار ومواقيت، حاسبات للمصروف، ووصفات وعناية. مجاني ومفيش تسجيل.</p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <a href="../education/index.html">تعليم</a>
+        <a href="../mothers/index.html">أمهات</a>
+        <a href="../religion/index.html">ديني</a>
+        <a href="../money/index.html">مصروفات وحاسبات</a>
+      </div>
+      <div>
+        <h4>المزيد</h4>
+        <a href="../cooking/index.html">الطبيخ والوصفات</a>
+        <a href="../ramadan/index.html">رمضان</a>
+        <a href="../kids/index.html">الطفل</a>
+        <a href="../articles/index.html">المقالات</a>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <a href="../women/index.html">اهتمام بالمرأة</a>
+        <a href="../muslima/index.html">المرأة المسلمة</a>
+        <a href="../style/index.html">تنسيقات الملابس</a>
+        <a href="../about.html">من نحن</a>
+        <a href="../contact.html">اتصل بنا</a>
+        <a href="../privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 دفترنا. كل الحقوق محفوظة.</span>
+      <span>المحتوى تعليمي عام، وليس بديلاً عن استشارة الطبيب أو المعلم.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+
+<script data-goatcounter="https://daftarna-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحاسبات — مصروف البيت والميزانية وكمية الأكل | دفترنا</title>
+<meta name="description" content="حاسبات مجانية تشتغل في المتصفح: مصروف البيت، ميزانية ٥٠/٣٠/٢٠، كمية الأكل لعدد أفراد، مقاسات الهدوم، وتحويل الوحدات.">
+<link rel="canonical" href="https://daftarna-eg.github.io/money/calculators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دفترنا">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الحاسبات — مصروف البيت والميزانية وكمية الأكل | دفترنا">
+<meta property="og:description" content="حاسبات مجانية تشتغل في المتصفح: مصروف البيت، ميزانية ٥٠/٣٠/٢٠، كمية الأكل لعدد أفراد، مقاسات الهدوم، وتحويل الوحدات.">
+<meta property="og:url" content="https://daftarna-eg.github.io/money/calculators.html">
+<meta name="theme-color" content="#FFF8F1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/calc.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span>
+      <span>دفترنا<small>دفتر البيت</small></span>
+    </a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="../">الرئيسية</a><a href="../education/">تعليم</a><a href="../mothers/">أمهات</a><a href="../kids/">الطفل</a><a href="../religion/">ديني</a><a href="../cooking/">الطبيخ</a><a href="../ramadan/">رمضان</a><a href="../health/">الصحة</a><a href="../stories/">القصص</a><a href="../courses/">كورسات</a><details class="more-nav" open><summary>المزيد</summary><div class="more-list"><a href="../money/" aria-current="page">مصروفات وحاسبات</a><a href="../fun/">ترفيه ورسم</a><a href="../women/">اهتمام بالمرأة</a><a href="../muslima/">المرأة المسلمة</a><a href="../style/">تنسيقات الملابس</a><a href="../articles/">المقالات</a><a href="../weather/">الطقس</a></div></details></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">الرئيسية</a> <span aria-hidden="true">‹</span> <a href="../money/index.html">مصروفات وحاسبات</a> <span aria-hidden="true">‹</span> <span>الحاسبات</span></div>
+  <div class="page-head">
+    <h1>الحاسبات</h1>
+    <p class="lead">خمس حاسبات شغالة على طول، من غير تسجيل ولا إنترنت بعد ما الصفحة تفتح. الأرقام بتتحسب في متصفحك ومش بتتبعت لأي حد.</p>
+  </div>
+</div>
+
+<section class="block" style="padding-top:14px">
+  <div class="wrap">
+
+    <div class="calc" id="expenses">
+      <h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg> حاسبة مصروف البيت</h2>
+      <p class="hint">اكتبي بنود الشهر بالمصري. لو كتبتي الدخل، الحاسبة هتقولك الباقي منه وقد إيه نسبة كل بند.</p>
+      <div class="fields-2">
+        <div class="field"><label for="ex-rent">إيجار / قسط سكن</label><input id="ex-rent" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-bills">كهرباء ومياه وغاز</label><input id="ex-bills" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-net">إنترنت وتليفون</label><input id="ex-net" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-food">سوق وأكل</label><input id="ex-food" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-trans">مواصلات</label><input id="ex-trans" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-school">مدرسة ودروس</label><input id="ex-school" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-health">صحة ودوا</label><input id="ex-health" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="ex-other">مصاريف تانية</label><input id="ex-other" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ex-income">دخل الشهر (اختياري)</label><input id="ex-income" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      <div class="calc-actions">
+        <button class="btn btn-primary" type="button" id="ex-go">احسبي</button>
+        <button class="btn btn-ghost" type="button" id="ex-reset">مسح</button>
+      </div>
+      <div class="result" id="ex-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" id="budget">
+      <h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg> الميزانية الشهرية (٥٠ / ٣٠ / ٢٠)</h2>
+      <p class="hint">قاعدة شائعة لتقسيم الدخل. مش قانون، بس نقطة بداية كويسة.</p>
+      <div class="fields-2">
+        <div class="field"><label for="bg-income">دخل الشهر</label><input id="bg-income" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="bg-save">عايزة تحوشي كام كل شهر؟ (اختياري)</label><input id="bg-save" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      </div>
+      <div class="calc-actions"><button class="btn btn-primary" type="button" id="bg-go">احسبي</button></div>
+      <div class="result" id="bg-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" id="food">
+      <h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4c0-3 1.6-5.4 3.4-5.4S18 6 18 7.8s-2 3.6-6 3.6M14.6 12c3 0 5.4 1.6 5.4 3.4S18.6 18 16.8 18s-3.6-2-3.6-6M9.4 12c-3 0-5.4-1.6-5.4-3.4S6 6 7.8 6s3.6 2 3.6 6M12 14.6c0 3-1.6 5.4-3.4 5.4S6 18.6 6 16.8s2-3.6 6-3.6"/></svg> كمية الأكل لعدد</h2>
+      <p class="hint">كميات تقديرية للفرد الواحد، عشان تقدري تشتري على قد البيت. تزيد شوية لو البيت بياكل كتير أو فيه عزومة.</p>
+      <div class="fields-2">
+        <div class="field"><label for="fd-people">عدد الأفراد</label><input id="fd-people" type="number" inputmode="numeric" min="1" max="50" value="4"></div>
+        <div class="field"><label for="fd-meal">الأكلة</label>
+          <select id="fd-meal">
+            <option value="rice">رز</option>
+            <option value="pasta">مكرونة</option>
+            <option value="meat">لحمة</option>
+            <option value="chicken">فراخ</option>
+            <option value="fish">سمك</option>
+            <option value="soup">شوربة</option>
+            <option value="salad">سلطة</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-actions"><button class="btn btn-primary" type="button" id="fd-go">احسبي</button></div>
+      <div class="result" id="fd-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" id="sizes">
+      <h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.4M18 20a6.6 6.6 0 0 0-1.6-4.3"/></svg> مقاسات الهدوم</h2>
+      <p class="hint">دليل تقريبي. المقاسات بتختلف من ماركة للتانية، فالأفضل تقيسي وتقارني بالجدول اللي على الهدوم نفسها.</p>
+      <div class="fields-2">
+        <div class="field"><label for="sz-kind">لمين؟</label>
+          <select id="sz-kind">
+            <option value="kid">طفل</option>
+            <option value="women">ستات</option>
+          </select>
+        </div>
+        <div class="field"><label for="sz-age" id="sz-lbl">سن الطفل (سنين)</label><input id="sz-age" type="number" inputmode="numeric" min="1" max="14" value="7"></div>
+      </div>
+      <div class="calc-actions"><button class="btn btn-primary" type="button" id="sz-go">اعرفي المقاس</button></div>
+      <div class="result" id="sz-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" id="units">
+      <h2><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.5-3.5"/><path d="M20 16H7l3.5 3.5"/></svg> تحويل الوحدات</h2>
+      <p class="hint">للمطبخ والقياسات السريعة.</p>
+      <div class="fields-3">
+        <div class="field"><label for="un-val">القيمة</label><input id="un-val" type="number" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="un-from">من</label><select id="un-from"></select></div>
+        <div class="field"><label for="un-to">إلى</label><select id="un-to"></select></div>
+      </div>
+      <div class="calc-actions"><button class="btn btn-primary" type="button" id="un-go">حوّلي</button></div>
+      <div class="result" id="un-out" role="status" aria-live="polite"></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><span class="logo-mark"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5 8.3 4.4 3.8 4.4v13.2c4.5 0 6.6.6 8.2 2.2 1.6-1.6 3.7-2.2 8.2-2.2V4.4c-4.5 0-6.6.6-8.2 2.2z"/><path d="M12 6.6v13.2"/></svg></span><span>دفترنا<small>دفتر البيت</small></span></a>
+        <p class="foot-about">موقع عربي للستات والأمهات في مصر: مناهج ابتدائي بشرح بسيط، أذكار ومواقيت، حاسبات للمصروف، ووصفات وعناية. مجاني ومفيش تسجيل.</p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <a href="../education/index.html">تعليم</a>
+        <a href="../mothers/index.html">أمهات</a>
+        <a href="../religion/index.html">ديني</a>
+        <a href="../money/index.html">مصروفات وحاسبات</a>
+      </div>
+      <div>
+        <h4>المزيد</h4>
+        <a href="../cooking/index.html">الطبيخ والوصفات</a>
+        <a href="../ramadan/index.html">رمضان</a>
+        <a href="../kids/index.html">الطفل</a>
+        <a href="../articles/index.html">المقالات</a>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <a href="../women/index.html">اهتمام بالمرأة</a>
+        <a href="../muslima/index.html">المرأة المسلمة</a>
+        <a href="../style/index.html">تنسيقات الملابس</a>
+        <a href="../about.html">من نحن</a>
+        <a href="../contact.html">اتصل بنا</a>
+        <a href="../privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 دفترنا. كل الحقوق محفوظة.</span>
+      <span>المحتوى تعليمي عام، وليس بديلاً عن استشارة الطبيب أو المعلم.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+
+<script data-goatcounter="https://daftarna-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
