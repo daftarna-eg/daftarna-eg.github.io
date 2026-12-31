@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://daftarna-eg.github.io/sitemap.xml
+Disallow: /
